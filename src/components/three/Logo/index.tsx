@@ -1,10 +1,11 @@
-import { Float, useProgress } from "@react-three/drei";
+import { Float } from "@react-three/drei";
 
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import { BufferGeometry, MathUtils, Mesh } from "three";
 
 import gsap from "gsap";
+import { useHasLoadedStore } from "../../../store/useHasLoaded";
 
 type Props = {
   scale?: vec3;
@@ -15,7 +16,7 @@ type Props = {
 export const Logo = ({ scale, inViewport, geometry }: Props) => {
   const ref = useRef<Mesh>(null);
   const tl = useRef<gsap.core.Timeline>();
-  const { progress } = useProgress();
+  const { hasLoaded } = useHasLoadedStore();
 
   const targetRotationY = useRef(1.6);
   const targetRotationX = useRef(-0.2);
@@ -23,7 +24,10 @@ export const Logo = ({ scale, inViewport, geometry }: Props) => {
   useEffect(() => {
     if (!ref.current) return;
 
-    tl.current = gsap.timeline({ paused: true, delay: 2.3 });
+    tl.current = gsap.timeline({
+      paused: true,
+      defaults: { duration: 1.4, ease: "power3.out" },
+    });
     ref.current.rotation.set(-0.2, 2, 0);
 
     tl.current.from(ref.current.rotation, { x: 1 });
@@ -31,10 +35,9 @@ export const Logo = ({ scale, inViewport, geometry }: Props) => {
   }, []);
 
   useEffect(() => {
-    if (progress === 100) {
-      tl.current?.play();
-    }
-  }, [progress]);
+    // Loader sets hasLoaded during its frame lift
+    if (hasLoaded) tl.current?.play();
+  }, [hasLoaded]);
 
   useFrame(({ pointer }) => {
     if (!ref.current || !inViewport) return;

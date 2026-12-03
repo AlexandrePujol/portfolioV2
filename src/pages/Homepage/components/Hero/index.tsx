@@ -66,15 +66,15 @@ const HeroText = ({ greeting, firstName, introParagraph }: HeroTextProps) => {
         className="font-extrabold text-[56px] leading-[100%] text-center z-10 md:block md:text-[160px]"
       >
         <div className="hidden md:block">
-          <AnimLetters string={greeting} start={hasLoaded} delay={1.2} />
+          <AnimLetters string={greeting} start={hasLoaded} delay={0} />
           <br />
-          <AnimLetters string={` ${firstName}`} start={hasLoaded} delay={1.2} />
+          <AnimLetters string={` ${firstName}`} start={hasLoaded} delay={0} />
         </div>
         <div className="block md:hidden">
           <AnimLetters
             string={`${greeting} ${firstName}`}
             start={hasLoaded}
-            delay={1.2}
+            delay={0}
           />
         </div>
       </h1>
@@ -86,7 +86,7 @@ const HeroText = ({ greeting, firstName, introParagraph }: HeroTextProps) => {
         <AnimWords
           string={introParagraph}
           stagger={0.01}
-          delay={1.3}
+          delay={0.1}
           start={hasLoaded}
         />
       </p>

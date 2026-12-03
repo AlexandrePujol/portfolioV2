@@ -81,11 +81,12 @@ export const Loader = () => {
           .timeline({
             delay: 0.6,
             defaults: { duration: 1, ease: "power4.inOut" },
-            onStart: () => setHasLoaded(true),
           })
           .to(line.current, { scaleX: 0, duration: 0.6 })
           .to(".loader-half", { yPercent: (i) => (i === 0 ? -100 : 100) }, "<")
-          .to(container.current, { yPercent: -100 }, "-=0.4");
+          .to(container.current, { yPercent: -100 }, "-=0.4")
+          // Hero intro starts once the lift is visibly under way (power4.inOut is slow at first)
+          .call(() => setHasLoaded(true), undefined, "<0.35");
       });
     },
     { scope: container, dependencies: [progress] }
