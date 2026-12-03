@@ -23,7 +23,7 @@ export const useStripesUVMapping = ({
       const endV = (index + 1) * range; // Ending V coordinate
 
       const stripeUV = new Float32Array(planeUV.count * 2);
-      for (let i = 0; i < planeUV.count; i += 2) {
+      for (let i = 0; i < planeUV.count * 2; i += 2) {
         stripeUV[i] = planeUV.array[i]; // U coordinate stays the same
         stripeUV[i + 1] = THREE.MathUtils.lerp(
           startV,

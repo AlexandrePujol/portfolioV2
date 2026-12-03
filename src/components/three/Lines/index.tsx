@@ -13,7 +13,7 @@ import fragmentShader from "./shaders/fragment.glsl";
 import vertexShader from "./shaders/vertex.glsl";
 import { useWindowSize } from "../../../hooks";
 
-const disp_src = "/assets/DisplacementMaps/logo-displacement_map.jpg";
+const disp_src = "/assets/DisplacementMaps/image2.png";
 
 type Props = {
   scrollScene: ScrollSceneChildProps;
@@ -23,7 +23,8 @@ type Props = {
 const Lines = ({ scrollScene }: Props) => {
   // -------------------- SETTING CONSTANTS -------------------- //
   const GAP = 16;
-  const VERTICES = 32;
+  const SEGMENTS_X = 256;
+  const SEGMENTS_Y = 4;
   const NB_STRIPES = 24;
   const ARRAY_STRIPES = new Array(NB_STRIPES).fill(0);
   const WIDTH = scrollScene.scale.x;
@@ -41,7 +42,7 @@ const Lines = ({ scrollScene }: Props) => {
     isOnScreen: false,
     size: 128,
     maxAge: 120,
-    radius: 0.1,
+    radius: 0.25,
   });
 
   const [dimensions, setDimensions] = useState({
@@ -125,7 +126,7 @@ const Lines = ({ scrollScene }: Props) => {
                 if (!e) return;
                 stripeGeometries.current[index] = e;
               }}
-              args={[WIDTH, stripeHeight, VERTICES, VERTICES]}
+              args={[WIDTH, stripeHeight, SEGMENTS_X, SEGMENTS_Y]}
             />
             <shaderMaterial
               ref={shaderRef}
@@ -140,7 +141,7 @@ const Lines = ({ scrollScene }: Props) => {
       <mesh position={[0, 0, 50]}>
         <planeGeometry
           ref={planeGeometry}
-          args={[WIDTH, HEIGHT, VERTICES, VERTICES]}
+          args={[WIDTH, HEIGHT, SEGMENTS_X, SEGMENTS_Y]}
         />
         <meshStandardMaterial transparent opacity={0} />
       </mesh>
