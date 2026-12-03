@@ -42,7 +42,7 @@ const TechPill = ({
   secondaryColor: string;
 }) => (
   <div
-    className="px-2 py-1 rounded-lg border border-[] text-sm"
+    className="px-2 py-1 rounded-lg border text-sm"
     style={{ border: `1px solid ${secondaryColor}` }}
   >
     {text}

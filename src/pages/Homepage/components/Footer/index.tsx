@@ -36,7 +36,7 @@ export const Footer = ({
       style={{ backgroundColor: colors.secondaryColor }}
     >
       <div className="flex flex-col gap-1 justify-between md:flex-row">
-        <a>{email}</a>
+        <a href={`mailto:${email}`}>{email}</a>
         <p>{address}</p>
         <div className="flex justify-between">
           <p>{phone}</p>{" "}
@@ -48,7 +48,7 @@ export const Footer = ({
             </div>
           )}
         </div>
-        <ul className="hidden md:flex items-center md:gap-[16px] lggap-[80px]">
+        <ul className="hidden md:flex items-center md:gap-[16px] lg:gap-[80px]">
           {socialLinks.map((link) => (
             <AnimLink key={link.label} href={link.href}>
               {link.label}
@@ -72,11 +72,7 @@ export const Footer = ({
         </UseCanvas>
       )}
 
-      <div className="grid grid-cols-3">
-        <a>Privacy Policy</a>
-        <p className="text-center">{copyrightText}</p>
-        <a className="text-end">Terms and Conditions</a>
-      </div>
+      <p className="text-center">{copyrightText}</p>
     </div>
   );
 };
