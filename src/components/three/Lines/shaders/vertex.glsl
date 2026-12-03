@@ -1,5 +1,3 @@
-#pragma glslify: snoise = require(glsl-noise/simplex/3d)
-#pragma glslify: snoise4 = require(glsl-noise/simplex/4d)
 
 varying vec2 vUv;
 
