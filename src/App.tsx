@@ -20,9 +20,9 @@ const PageTransition = () => {
   const location = useLocation();
   const [displayedLocation, setDisplayedLocation] = useState(location);
 
-  useLayoutEffect(() => {}, [
-    gsap.set("#transition_panel", { yPercent: -100 }),
-  ]);
+  useLayoutEffect(() => {
+    gsap.set("#transition_panel", { yPercent: -100 });
+  }, []);
 
   useEffect(() => {
     {

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { NavLink, useParams } from "react-router-dom";
 
 // Components
@@ -27,9 +27,21 @@ export default function Project() {
   const nextProjectIndex = (projectIndex + 1) % projects.length;
   const nextProject = projects[nextProjectIndex];
 
+  // The panel lives in Layout: lift it unscoped and unrecorded, so a context revert can't drop it back down
+  const hideTransitionPanel = () => {
+    gsap.set("#transition_panel", { yPercent: -100 });
+  };
+
+  useEffect(() => {
+    if (notFound) hideTransitionPanel();
+  }, [notFound]);
+
   // Intro animation
   useGSAP(
-    () => {
+    (context) => {
+      // Wait for this slug's data: until then the global panel must keep covering the page
+      if (projectData?.slug !== slug) return;
+
       const images = gsap.utils.toArray("img");
       const headerDuos = gsap.utils.toArray(".Project_Header-Duo");
       gsap.killTweensOf([
@@ -53,6 +65,7 @@ export default function Project() {
         .set(window, { scrollTo: 0 });
 
       tl.set(".intro-layer", { yPercent: 0 });
+      tl.call(() => context.ignore(hideTransitionPanel));
       tl.set(window, { scrollTo: 0 });
 
       tl.to(".intro-layer", {
