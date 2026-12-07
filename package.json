@@ -29,7 +29,7 @@
     "leva": "^0.9.36",
     "localforage": "^1.10.0",
     "match-sorter": "^6.3.3",
-    "postprocessing": "^6.37.8",
+    "postprocessing": "^6.33.4",
     "r3f-perf": "^7.2.3",
     "raw-loader": "^4.0.2",
     "react": "^18.2.0",
@@ -61,5 +61,10 @@
   },
   "engines": {
     "node": "22.x"
+  },
+  "pnpm": {
+    "overrides": {
+      "postprocessing": "6.33.4"
+    }
   }
 }
